@@ -90,8 +90,8 @@ body:
       label: Fully reuse reference product behavior?
       description: Select No if any capability, flow, display, firmware, or asset differs from the reference product.
       options:
-        - Yes
-        - No
+        - "Yes"
+        - "No"
         - Same as reference
         - Unknown
     validations:
@@ -103,8 +103,8 @@ body:
       label: Show in manual add-camera list?
       description: Whether users should see this product in the manual add-camera product list.
       options:
-        - Yes
-        - No
+        - "Yes"
+        - "No"
         - Same as reference
         - Unknown
     validations:
@@ -151,8 +151,8 @@ body:
       label: Change Wi-Fi flow supported?
       description: Whether existing cameras of this product can enter change Wi-Fi flow.
       options:
-        - Yes
-        - No
+        - "Yes"
+        - "No"
         - Same as reference
         - Not applicable
         - Unknown
@@ -165,8 +165,8 @@ body:
       label: Phone support
       description: Whether this product should be supported in phone UI.
       options:
-        - Yes
-        - No
+        - "Yes"
+        - "No"
         - Same as reference
         - Unknown
     validations:
@@ -178,8 +178,8 @@ body:
       label: Pad support
       description: Whether this product should be supported in pad UI.
       options:
-        - Yes
-        - No
+        - "Yes"
+        - "No"
         - Same as reference
         - Unknown
     validations:
@@ -191,8 +191,8 @@ body:
       label: New product card image needed?
       description: Whether the manual add-camera product card needs a new product image.
       options:
-        - Yes
-        - No
+        - "Yes"
+        - "No"
         - Same as reference
         - Not applicable
         - Unknown
@@ -205,8 +205,8 @@ body:
       label: New LED/reset/help images needed?
       description: Whether setup guide images need new assets.
       options:
-        - Yes
-        - No
+        - "Yes"
+        - "No"
         - Same as reference
         - Not applicable
         - Unknown
@@ -219,8 +219,8 @@ body:
       label: New strings needed?
       description: Whether product name, setup text, help text, or UI strings need updates.
       options:
-        - Yes
-        - No
+        - "Yes"
+        - "No"
         - Same as reference
         - Unknown
     validations:
@@ -238,8 +238,8 @@ body:
     attributes:
       label: Live RTMP / P2P
       options:
-        - Yes
-        - No
+        - "Yes"
+        - "No"
         - Same as reference
         - Unknown
     validations:
@@ -250,8 +250,8 @@ body:
     attributes:
       label: Two-way audio
       options:
-        - Yes
-        - No
+        - "Yes"
+        - "No"
         - Same as reference
         - Unknown
     validations:
@@ -262,8 +262,8 @@ body:
     attributes:
       label: Full duplex audio
       options:
-        - Yes
-        - No
+        - "Yes"
+        - "No"
         - Same as reference
         - Unknown
     validations:
@@ -274,8 +274,8 @@ body:
     attributes:
       label: Four-channel live
       options:
-        - Yes
-        - No
+        - "Yes"
+        - "No"
         - Same as reference
         - Unknown
     validations:
@@ -286,8 +286,8 @@ body:
     attributes:
       label: Event
       options:
-        - Yes
-        - No
+        - "Yes"
+        - "No"
         - Same as reference
         - Unknown
     validations:
@@ -298,8 +298,8 @@ body:
     attributes:
       label: MQTT
       options:
-        - Yes
-        - No
+        - "Yes"
+        - "No"
         - Same as reference
         - Unknown
     validations:
@@ -310,8 +310,8 @@ body:
     attributes:
       label: SD card
       options:
-        - Yes
-        - No
+        - "Yes"
+        - "No"
         - Same as reference
         - Unknown
     validations:
@@ -322,8 +322,8 @@ body:
     attributes:
       label: Activity Zone
       options:
-        - Yes
-        - No
+        - "Yes"
+        - "No"
         - Same as reference
         - Unknown
     validations:
@@ -334,8 +334,8 @@ body:
     attributes:
       label: Motion Mask
       options:
-        - Yes
-        - No
+        - "Yes"
+        - "No"
         - Same as reference
         - Unknown
     validations:
@@ -346,8 +346,8 @@ body:
     attributes:
       label: VCA object
       options:
-        - Yes
-        - No
+        - "Yes"
+        - "No"
         - Same as reference
         - Unknown
     validations:
@@ -358,8 +358,8 @@ body:
     attributes:
       label: VCA face cover
       options:
-        - Yes
-        - No
+        - "Yes"
+        - "No"
         - Same as reference
         - Unknown
     validations:
@@ -370,8 +370,8 @@ body:
     attributes:
       label: Siren
       options:
-        - Yes
-        - No
+        - "Yes"
+        - "No"
         - Same as reference
         - Unknown
     validations:
@@ -382,8 +382,8 @@ body:
     attributes:
       label: Spotlight
       options:
-        - Yes
-        - No
+        - "Yes"
+        - "No"
         - Same as reference
         - Unknown
     validations:
@@ -394,8 +394,8 @@ body:
     attributes:
       label: PTZ
       options:
-        - Yes
-        - No
+        - "Yes"
+        - "No"
         - Same as reference
         - Unknown
     validations:
@@ -406,8 +406,8 @@ body:
     attributes:
       label: Doorbell flow
       options:
-        - Yes
-        - No
+        - "Yes"
+        - "No"
         - Same as reference
         - Unknown
     validations:
@@ -418,8 +418,8 @@ body:
     attributes:
       label: Cloud export
       options:
-        - Yes
-        - No
+        - "Yes"
+        - "No"
         - Same as reference
         - Unknown
     validations:
@@ -430,8 +430,8 @@ body:
     attributes:
       label: Free trial / plan UI
       options:
-        - Yes
-        - No
+        - "Yes"
+        - "No"
         - Same as reference
         - Unknown
     validations:
@@ -442,8 +442,8 @@ body:
     attributes:
       label: Firmware upgrade special case
       options:
-        - Yes
-        - No
+        - "Yes"
+        - "No"
         - Same as reference
         - Unknown
     validations:
@@ -455,8 +455,8 @@ body:
       label: Native model support required?
       description: Select Yes when live/audio/playback/native behavior differs or firmware requires a distinct native model. Engineering will confirm the internal native enum name.
       options:
-        - Yes
-        - No
+        - "Yes"
+        - "No"
         - Same as reference
         - Unknown
     validations:
