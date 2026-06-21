@@ -5,27 +5,27 @@ body:
   - type: markdown
     attributes:
       value: |
-        Use this form when PM requests a new SpotCam product, SN/modeler prefix, or product launch path.
+        Use this form when PM requests support for a new SpotCam product, SN/modeler prefix, product launch path, or product display update.
 
-        Fill the PM sections first. Engineering will complete the review section before Codex implementation.
+        PM should fill only product, capability, asset, and QA information. Engineering will confirm internal app keys, native enum names, risk, and Codex handoff after the issue is created.
 
   - type: input
     id: product_display_name
     attributes:
       label: Product display name
-      description: User-facing product name.
-      placeholder: "SpotCam FHD 3"
+      description: User-facing product name shown in app or launch material.
+      placeholder: "SpotCam Solo PT"
     validations:
       required: true
 
   - type: input
-    id: internal_product_key
+    id: product_code_or_hardware_name
     attributes:
-      label: Internal product key
-      description: Expected app enum or product key if known. Use Unknown if PM is unsure; engineering will confirm.
-      placeholder: "SPOTCAM_FHD_3 / Unknown"
+      label: Product code / hardware name if known
+      description: Optional. Use PM-facing hardware name, firmware name, or product code if you have one. Do not enter app enum or native enum names.
+      placeholder: "Solo PT hardware code / firmware model name / Unknown"
     validations:
-      required: true
+      required: false
 
   - type: dropdown
     id: launch_target
@@ -45,11 +45,12 @@ body:
     id: request_type
     attributes:
       label: Request type
-      description: PM's initial expectation. Engineering will confirm the final tier below.
+      description: PM's initial expectation. Engineering will confirm the final tier after review.
       options:
         - SN-only
         - Add-camera
         - Full-launch
+        - Display / asset update only
         - Unknown
     validations:
       required: true
@@ -58,8 +59,8 @@ body:
     id: reference_product
     attributes:
       label: Reference product
-      description: Closest existing product behavior to copy.
-      placeholder: "SPOTCAM_SOLO_3 / SWH002"
+      description: Closest existing product behavior to copy. Use the public product name and SN/modeler prefix if known.
+      placeholder: "SpotCam Solo 3 / SWH002 / Unknown"
     validations:
       required: true
 
@@ -67,65 +68,397 @@ body:
     id: sn_modeler
     attributes:
       label: SN / Modeler
-      description: List every new prefix, existing equivalent prefix, and any modeler alias or casing difference.
+      description: List every new prefix, equivalent existing prefix, and firmware/API alias or casing note known to PM.
       value: |
         New SN/modeler prefixes:
         -
 
-        Existing equivalent prefixes:
+        Existing equivalent prefixes or products:
         -
 
-        Fully reuse reference behavior? Yes / No / Unknown:
+        Firmware/API alias or casing notes:
+        -
 
-        Display-name-only difference? Yes / No / Unknown:
-
-        API / firmware alias or casing notes:
+        Other notes:
+        -
     validations:
       required: true
 
-  - type: textarea
-    id: add_camera
+  - type: dropdown
+    id: reuse_reference_behavior
     attributes:
-      label: Add-camera scope
-      description: Fill this even if the initial request is SN-only; use No / Unknown when not applicable.
-      value: |
-        Show in manual add-camera list? Yes / No / Unknown:
-        Category tab: Monitoring / Video Doorbell / Wire-Free / Business / Co-Branded / Unknown
-        Add-camera flow: AP / BLE Wi-Fi / Camera BLE scan Wi-Fi / PoE-Ethernet / Base station / Other / Unknown
-        Change Wi-Fi flow supported? Yes / No / Same as reference / Unknown:
-        Phone support? Yes / No / Same as reference / Unknown:
-        Pad support? Yes / No / Same as reference / Unknown:
-        New product card image needed? Yes / No / Same as reference / Unknown:
-        New LED/reset/help images needed? Yes / No / Same as reference / Unknown:
-        New strings needed? Yes / No / Same as reference / Unknown:
+      label: Fully reuse reference product behavior?
+      description: Select No if any capability, flow, display, firmware, or asset differs from the reference product.
+      options:
+        - Yes
+        - No
+        - Same as reference
+        - Unknown
     validations:
       required: true
 
-  - type: textarea
-    id: capability_matrix
+  - type: dropdown
+    id: manual_add_camera_list
     attributes:
-      label: Product capability matrix
-      description: For each row, answer Yes / No / Same as reference / Unknown.
+      label: Show in manual add-camera list?
+      description: Whether users should see this product in the manual add-camera product list.
+      options:
+        - Yes
+        - No
+        - Same as reference
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: add_camera_category
+    attributes:
+      label: Add-camera category
+      description: Product category or tab for add-camera, if shown.
+      options:
+        - Monitoring
+        - Video Doorbell
+        - Wire-Free
+        - Business
+        - Co-Branded
+        - Same as reference
+        - Not applicable
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: add_camera_flow
+    attributes:
+      label: Add-camera flow
+      description: Expected setup flow for this product.
+      options:
+        - AP
+        - BLE Wi-Fi
+        - Camera BLE scan Wi-Fi
+        - PoE-Ethernet
+        - Base station
+        - Same as reference
+        - Not applicable
+        - Other / needs engineering review
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: change_wifi_flow
+    attributes:
+      label: Change Wi-Fi flow supported?
+      description: Whether existing cameras of this product can enter change Wi-Fi flow.
+      options:
+        - Yes
+        - No
+        - Same as reference
+        - Not applicable
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: phone_support
+    attributes:
+      label: Phone support
+      description: Whether this product should be supported in phone UI.
+      options:
+        - Yes
+        - No
+        - Same as reference
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: pad_support
+    attributes:
+      label: Pad support
+      description: Whether this product should be supported in pad UI.
+      options:
+        - Yes
+        - No
+        - Same as reference
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: product_card_image_needed
+    attributes:
+      label: New product card image needed?
+      description: Whether the manual add-camera product card needs a new product image.
+      options:
+        - Yes
+        - No
+        - Same as reference
+        - Not applicable
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: led_reset_help_images_needed
+    attributes:
+      label: New LED/reset/help images needed?
+      description: Whether setup guide images need new assets.
+      options:
+        - Yes
+        - No
+        - Same as reference
+        - Not applicable
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: new_strings_needed
+    attributes:
+      label: New strings needed?
+      description: Whether product name, setup text, help text, or UI strings need updates.
+      options:
+        - Yes
+        - No
+        - Same as reference
+        - Unknown
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
       value: |
-        Live RTMP / P2P:
-        Two-way audio:
-        Full duplex audio:
-        Four-channel live:
-        Event:
-        MQTT:
-        SD card:
-        Activity Zone:
-        Motion Mask:
-        VCA object:
-        VCA face cover:
-        Siren:
-        Spotlight:
-        PTZ:
-        Doorbell flow:
-        Cloud export:
-        Free trial / plan UI:
-        Firmware upgrade special case:
-        Native model required:
+        ## Product capability matrix
+
+        For each capability below, choose Yes, No, Same as reference, or Unknown. Unknown is acceptable when PM needs engineering or firmware confirmation.
+
+  - type: dropdown
+    id: capability_live_rtmp_p2p
+    attributes:
+      label: Live RTMP / P2P
+      options:
+        - Yes
+        - No
+        - Same as reference
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: capability_two_way_audio
+    attributes:
+      label: Two-way audio
+      options:
+        - Yes
+        - No
+        - Same as reference
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: capability_full_duplex_audio
+    attributes:
+      label: Full duplex audio
+      options:
+        - Yes
+        - No
+        - Same as reference
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: capability_four_channel_live
+    attributes:
+      label: Four-channel live
+      options:
+        - Yes
+        - No
+        - Same as reference
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: capability_event
+    attributes:
+      label: Event
+      options:
+        - Yes
+        - No
+        - Same as reference
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: capability_mqtt
+    attributes:
+      label: MQTT
+      options:
+        - Yes
+        - No
+        - Same as reference
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: capability_sd_card
+    attributes:
+      label: SD card
+      options:
+        - Yes
+        - No
+        - Same as reference
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: capability_activity_zone
+    attributes:
+      label: Activity Zone
+      options:
+        - Yes
+        - No
+        - Same as reference
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: capability_motion_mask
+    attributes:
+      label: Motion Mask
+      options:
+        - Yes
+        - No
+        - Same as reference
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: capability_vca_object
+    attributes:
+      label: VCA object
+      options:
+        - Yes
+        - No
+        - Same as reference
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: capability_vca_face_cover
+    attributes:
+      label: VCA face cover
+      options:
+        - Yes
+        - No
+        - Same as reference
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: capability_siren
+    attributes:
+      label: Siren
+      options:
+        - Yes
+        - No
+        - Same as reference
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: capability_spotlight
+    attributes:
+      label: Spotlight
+      options:
+        - Yes
+        - No
+        - Same as reference
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: capability_ptz
+    attributes:
+      label: PTZ
+      options:
+        - Yes
+        - No
+        - Same as reference
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: capability_doorbell_flow
+    attributes:
+      label: Doorbell flow
+      options:
+        - Yes
+        - No
+        - Same as reference
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: capability_cloud_export
+    attributes:
+      label: Cloud export
+      options:
+        - Yes
+        - No
+        - Same as reference
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: capability_free_trial_plan_ui
+    attributes:
+      label: Free trial / plan UI
+      options:
+        - Yes
+        - No
+        - Same as reference
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: firmware_upgrade_special_case
+    attributes:
+      label: Firmware upgrade special case
+      options:
+        - Yes
+        - No
+        - Same as reference
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: native_model_required
+    attributes:
+      label: Native model support required?
+      description: Select Yes when live/audio/playback/native behavior differs or firmware requires a distinct native model. Engineering will confirm the internal native enum name.
+      options:
+        - Yes
+        - No
+        - Same as reference
+        - Unknown
     validations:
       required: true
 
@@ -133,15 +466,17 @@ body:
     id: ui_display
     attributes:
       label: UI display scope
-      description: Identify product names, images, and any phone/pad or co-brand differences.
+      description: List where this product needs to show product name, image, badge, icon, or product-specific copy. Mention whether new assets are ready.
       value: |
-        Setting page name/image:
-        Account info name/image:
-        Event list image:
-        MySpotCam / NowOnAir display:
-        Visual Search display:
+        Setting page:
+        Account info:
+        Event list:
+        MySpotCam / NowOnAir:
+        Visual Search:
+        Live / playback:
         Pad-specific screens:
         Co-brand or special theme:
+        Asset links or notes:
     validations:
       required: true
 
@@ -156,48 +491,6 @@ body:
         Required test flows:
         Acceptable unfinished items:
         Release deadline:
+        QA owner:
     validations:
       required: true
-
-  - type: textarea
-    id: engineering_review
-    attributes:
-      label: Engineering review
-      description: To be completed by engineering before Codex implementation.
-      value: |
-        Final tier: SN-only / Add-camera / Full-launch
-        Reference implementation:
-        Risk level: Low / Medium / High
-        Native required: Yes / No
-        Phone/pad required: Phone only / Pad only / Both
-        Codex execution order:
-        Manual QA owner:
-        Blockers / missing PM info:
-    validations:
-      required: false
-
-  - type: textarea
-    id: codex_prompt
-    attributes:
-      label: Codex prompt
-      description: Complete this after engineering review, then paste it into Codex.
-      value: |
-        請在 E:\Github\SpotCam 依照此 GitHub Issue 新增產品支援。
-
-        產品：
-        - Product key:
-        - Display name:
-        - SN/modeler:
-        - Reference product:
-        - Tier:
-
-        請先讀取：
-        - AGENTS.md
-        - docs/agent-workflows/product-addition-intake.md
-        - docs/agent-workflows/product-addition-tiers.md
-
-        請先做非修改性的盤點，列出本次會碰到的檔案群與風險。
-        確認後再進行實作。
-        實作後執行對應 audit、build 或 manual verification，最後產出變更摘要。
-    validations:
-      required: false
