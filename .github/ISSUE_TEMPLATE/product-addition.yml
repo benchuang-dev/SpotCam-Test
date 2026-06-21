@@ -1,0 +1,203 @@
+name: Product Addition
+description: Request support for a new SpotCam product, SN prefix, or modeler.
+title: "[Product Addition] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form when PM requests a new SpotCam product, SN/modeler prefix, or product launch path.
+
+        Fill the PM sections first. Engineering will complete the review section before Codex implementation.
+
+  - type: input
+    id: product_display_name
+    attributes:
+      label: Product display name
+      description: User-facing product name.
+      placeholder: "SpotCam FHD 3"
+    validations:
+      required: true
+
+  - type: input
+    id: internal_product_key
+    attributes:
+      label: Internal product key
+      description: Expected app enum or product key if known. Use Unknown if PM is unsure; engineering will confirm.
+      placeholder: "SPOTCAM_FHD_3 / Unknown"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: launch_target
+    attributes:
+      label: Launch target
+      description: Where this support is expected to ship first.
+      options:
+        - staging only
+        - prod release
+        - POC
+        - limited account
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: request_type
+    attributes:
+      label: Request type
+      description: PM's initial expectation. Engineering will confirm the final tier below.
+      options:
+        - SN-only
+        - Add-camera
+        - Full-launch
+        - Unknown
+    validations:
+      required: true
+
+  - type: input
+    id: reference_product
+    attributes:
+      label: Reference product
+      description: Closest existing product behavior to copy.
+      placeholder: "SPOTCAM_SOLO_3 / SWH002"
+    validations:
+      required: true
+
+  - type: textarea
+    id: sn_modeler
+    attributes:
+      label: SN / Modeler
+      description: List every new prefix, existing equivalent prefix, and any modeler alias or casing difference.
+      value: |
+        New SN/modeler prefixes:
+        -
+
+        Existing equivalent prefixes:
+        -
+
+        Fully reuse reference behavior? Yes / No / Unknown:
+
+        Display-name-only difference? Yes / No / Unknown:
+
+        API / firmware alias or casing notes:
+    validations:
+      required: true
+
+  - type: textarea
+    id: add_camera
+    attributes:
+      label: Add-camera scope
+      description: Fill this even if the initial request is SN-only; use No / Unknown when not applicable.
+      value: |
+        Show in manual add-camera list? Yes / No / Unknown:
+        Category tab: Monitoring / Video Doorbell / Wire-Free / Business / Co-Branded / Unknown
+        Add-camera flow: AP / BLE Wi-Fi / Camera BLE scan Wi-Fi / PoE-Ethernet / Base station / Other / Unknown
+        Change Wi-Fi flow supported? Yes / No / Same as reference / Unknown:
+        Phone support? Yes / No / Same as reference / Unknown:
+        Pad support? Yes / No / Same as reference / Unknown:
+        New product card image needed? Yes / No / Same as reference / Unknown:
+        New LED/reset/help images needed? Yes / No / Same as reference / Unknown:
+        New strings needed? Yes / No / Same as reference / Unknown:
+    validations:
+      required: true
+
+  - type: textarea
+    id: capability_matrix
+    attributes:
+      label: Product capability matrix
+      description: For each row, answer Yes / No / Same as reference / Unknown.
+      value: |
+        Live RTMP / P2P:
+        Two-way audio:
+        Full duplex audio:
+        Four-channel live:
+        Event:
+        MQTT:
+        SD card:
+        Activity Zone:
+        Motion Mask:
+        VCA object:
+        VCA face cover:
+        Siren:
+        Spotlight:
+        PTZ:
+        Doorbell flow:
+        Cloud export:
+        Free trial / plan UI:
+        Firmware upgrade special case:
+        Native model required:
+    validations:
+      required: true
+
+  - type: textarea
+    id: ui_display
+    attributes:
+      label: UI display scope
+      description: Identify product names, images, and any phone/pad or co-brand differences.
+      value: |
+        Setting page name/image:
+        Account info name/image:
+        Event list image:
+        MySpotCam / NowOnAir display:
+        Visual Search display:
+        Pad-specific screens:
+        Co-brand or special theme:
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance and QA
+      description: Provide enough test context for engineering and Codex verification planning.
+      value: |
+        PM acceptance screens:
+        QA test device or SN:
+        Required test flows:
+        Acceptable unfinished items:
+        Release deadline:
+    validations:
+      required: true
+
+  - type: textarea
+    id: engineering_review
+    attributes:
+      label: Engineering review
+      description: To be completed by engineering before Codex implementation.
+      value: |
+        Final tier: SN-only / Add-camera / Full-launch
+        Reference implementation:
+        Risk level: Low / Medium / High
+        Native required: Yes / No
+        Phone/pad required: Phone only / Pad only / Both
+        Codex execution order:
+        Manual QA owner:
+        Blockers / missing PM info:
+    validations:
+      required: false
+
+  - type: textarea
+    id: codex_prompt
+    attributes:
+      label: Codex prompt
+      description: Complete this after engineering review, then paste it into Codex.
+      value: |
+        請在 E:\Github\SpotCam 依照此 GitHub Issue 新增產品支援。
+
+        產品：
+        - Product key:
+        - Display name:
+        - SN/modeler:
+        - Reference product:
+        - Tier:
+
+        請先讀取：
+        - AGENTS.md
+        - docs/agent-workflows/product-addition-intake.md
+        - docs/agent-workflows/product-addition-tiers.md
+
+        請先做非修改性的盤點，列出本次會碰到的檔案群與風險。
+        確認後再進行實作。
+        實作後執行對應 audit、build 或 manual verification，最後產出變更摘要。
+    validations:
+      required: false
