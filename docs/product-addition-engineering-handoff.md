@@ -2,11 +2,22 @@
 
 Use this after PM creates a `Product Addition` issue. PM should not fill app enum names, native enum names, engineering review, or Codex prompts. Engineering owns those decisions.
 
+## PM Issue Contract
+
+- PM fills product display name, launch intent, request type, reference product, SN/modeler, setup scope, capability answers, UI display scope, and QA context.
+- PM does not fill `SPOTCAM_*` internal app product keys.
+- PM does not fill `JJR_SPOTCAM_*` native enum names.
+- PM does not fill Engineering Review.
+- PM does not fill Codex prompt.
+- There is no standalone `Product code / hardware name` field. PM-known serial number, modeler, hardware name, firmware model name, firmware/API alias, and casing notes belong in `SN / Modeler`.
+- The add-camera flow option `BLE Wi-Fi / camera scans Wi-Fi via BLE` means the camera scans Wi-Fi networks through BLE GATT and returns the list to the app. Do not split this into separate PM choices unless engineering later adds a real separate implementation path.
+
 ## Ownership
 
 | Item | Owner | Notes |
 | --- | --- | --- |
 | Product display name, SN/modeler, launch intent, capability answers | PM | PM may use `Unknown` when firmware or engineering confirmation is needed. |
+| Hardware name, firmware model name, firmware/API aliases | PM | Put these in `SN / Modeler` notes when known. Engineering confirms whether they affect code mapping. |
 | Internal app product key, such as `SPOTCAM_*` | Engineering | Codex may propose a candidate, but engineering must confirm it. |
 | Native enum name, such as `JJR_SPOTCAM_*` | Engineering | Codex may propose a candidate. Only append/order-safe native enum changes should be approved. |
 | Final tier, risk, blockers, execution order | Engineering | Add this as an issue comment before Codex implementation. |
@@ -19,12 +30,19 @@ Paste this as a comment on the PM issue after review.
 ```markdown
 ## Engineering Review
 
-Final tier: SN-only / Add-camera / Full-launch
+Final tier: SN-only / Add-camera / Full-launch / Display-asset-only
 
 Reference implementation:
 - Product:
 - SN/modeler:
 - Behavior to reuse:
+
+SN/modeler review:
+- New prefixes:
+- Existing equivalent prefixes:
+- Firmware/API alias or casing notes:
+- Hardware / firmware model name notes:
+- Mapping impact:
 
 Internal app product key:
 - Proposed:
@@ -38,11 +56,12 @@ Native model:
 Risk level: Low / Medium / High
 
 Phone / pad scope:
-- Phone: Yes / No
-- Pad: Yes / No
+- Phone:
+- Pad:
 
 Add-camera / change Wi-Fi scope:
 - Manual add-camera list:
+- Add-camera category:
 - Add-camera flow:
 - Change Wi-Fi:
 
@@ -65,6 +84,14 @@ Capability decisions:
 - Cloud export:
 - Free trial / plan UI:
 - Firmware upgrade special case:
+- Native model support required:
+
+UI / asset decisions:
+- Product display name:
+- Product card image:
+- LED/reset/help images:
+- New strings:
+- UI display scope:
 
 Blockers / missing PM info:
 - TBD
@@ -86,15 +113,15 @@ Codex execution order:
 Paste this into Codex after the engineering review comment is complete.
 
 ```text
-請在 E:\Github\SpotCam 依照此 GitHub Issue 新增產品支援。
+請在 E:\Github\SpotCam 專案中處理這份 Product Addition GitHub Issue。
 
 Issue:
-<貼 PM issue 本文>
+<貼上 PM issue 內容>
 
 Engineering review:
-<貼 Engineering Review comment>
+<貼上 Engineering Review comment>
 
-請先讀取：
+請先閱讀：
 - AGENTS.md
 - docs/agent-workflows/product-addition-intake.md
 - docs/agent-workflows/product-addition-tiers.md
@@ -102,19 +129,22 @@ Engineering review:
 - docs/agent-workflows/product-addition-validation.md
 - docs/agent-workflows/change-report.md
 
-請先做非修改性盤點：
-1. 確認 final tier 與升級理由。
-2. 列出本次預計碰到的檔案群。
-3. 跑 product addition audit。
-4. 若 Native model required 是 Yes，跑 native model mapping guard。
-5. 列出 blockers / missing PM info。
+執行要求：
+1. 先判斷 final tier 是否合理。
+2. 先根據 PM issue 與 Engineering review 產出 pre-audit。
+3. 確認 SN/modeler、hardware name、firmware model name、firmware/API alias 是否只需備註，或需要實際 code mapping。
+4. `SPOTCAM_*` internal product key 與 `JJR_SPOTCAM_*` native enum 只能提出候選，不可自行視為已定案。
+5. 如果 Native model required 是 Yes，請特別檢查 native model mapping guard。
+6. 如果 add-camera flow 是 `BLE Wi-Fi / camera scans Wi-Fi via BLE`，請對照現有 BLE_WIFI 實作，不要拆成兩個不同流程。
+7. 找出 blockers / missing PM info，若有阻擋實作的資訊缺口，先停止並回報。
 
-確認範圍後再實作。實作後請依 tier 執行驗證，產出 docs/reports/<task-slug>/report.md，並明確記錄未執行的實機或 emulator 驗證。
+請依照 tier 執行最小必要修改，完成後執行靜態檢查與對應驗證，並產出 docs/reports/<task-slug>/report.md。若需要 emulator 或實機驗證，請在 report 中列出人工測試步驟與尚未執行的風險。
 ```
 
 ## Notes For Engineering
 
 - Do not ask PM to provide `SPOTCAM_*` or `JJR_SPOTCAM_*`; those are codebase decisions.
 - If Codex proposes an enum/key, treat it as a candidate until engineering approves it.
+- If PM provides a hardware name or firmware model name, confirm whether it appears in server or firmware responses before mapping it in code.
 - If PM answers `Unknown` for native, PTZ, audio, VCA, or firmware behavior, either block implementation or use the higher-risk tier and document the uncertainty.
 - For Full-launch products, static checks and builds do not replace live/audio/PTZ/native real-device QA.

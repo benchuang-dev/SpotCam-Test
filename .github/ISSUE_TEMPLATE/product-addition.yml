@@ -7,7 +7,7 @@ body:
       value: |
         Use this form when PM requests support for a new SpotCam product, SN/modeler prefix, product launch path, or product display update.
 
-        PM should fill only product, capability, asset, and QA information. Engineering will confirm internal app keys, native enum names, risk, and Codex handoff after the issue is created.
+        PM should fill only product, SN/modeler, capability, asset, display, and QA information. Engineering will confirm internal app keys, native enum names, risk, and Codex handoff after the issue is created.
 
   - type: input
     id: product_display_name
@@ -17,15 +17,6 @@ body:
       placeholder: "SpotCam Solo PT"
     validations:
       required: true
-
-  - type: input
-    id: product_code_or_hardware_name
-    attributes:
-      label: Product code / hardware name if known
-      description: Optional. Use PM-facing hardware name, firmware name, or product code if you have one. Do not enter app enum or native enum names.
-      placeholder: "Solo PT hardware code / firmware model name / Unknown"
-    validations:
-      required: false
 
   - type: dropdown
     id: launch_target
@@ -68,7 +59,7 @@ body:
     id: sn_modeler
     attributes:
       label: SN / Modeler
-      description: List every new prefix, equivalent existing prefix, and firmware/API alias or casing note known to PM.
+      description: List every new prefix, equivalent existing prefix, firmware/API alias, hardware name, firmware model name, or casing note known to PM.
       value: |
         New SN/modeler prefixes:
         -
@@ -80,7 +71,8 @@ body:
         -
 
         Other notes:
-        -
+        - Hardware / firmware model name if known:
+        - Other:
     validations:
       required: true
 
@@ -134,8 +126,7 @@ body:
       description: Expected setup flow for this product.
       options:
         - AP
-        - BLE Wi-Fi
-        - Camera BLE scan Wi-Fi
+        - BLE Wi-Fi / camera scans Wi-Fi via BLE
         - PoE-Ethernet
         - Base station
         - Same as reference
